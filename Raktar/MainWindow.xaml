@@ -1,0 +1,55 @@
+﻿<Window x:Class="Raktar.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Raktar"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="180"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.Column="0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6" VerticalAlignment="Center">
+                <TextBlock Text="Terméknév:" Width="100" VerticalAlignment="Center"/>
+                <TextBox x:Name="TermekNev" Width="250"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6" VerticalAlignment="Center">
+                <TextBlock Text="Egységár:" Width="100" VerticalAlignment="Center"/>
+                <TextBox x:Name="EgysegAr" Width="250"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6" VerticalAlignment="Center">
+                <TextBlock Text="Darabszám:" Width="100" VerticalAlignment="Center"/>
+                <TextBox x:Name="DarabSzam" Width="250"/>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center">
+            <Button Content="Hozzáadás" Width="140" Margin="0,4,0,0" Click="HozzaAd_Click"/>
+            <Button Content="Törlés" Width="140" Margin="0,4,0,0" Click="Torles_Click"/>
+            <Button Content="Mentés" Width="140" Margin="0,4,0,0" Click="Mentes_Click"/>
+            <Button Content="Betöltés" Width="140" Margin="0,4,0,0" Click="Betoltes_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,10,0,0" VerticalAlignment="Center">
+            <TextBlock Text="Összes darab:" VerticalAlignment="Center"/>
+            <Label x:Name="OsszesDarab" Content="0" Margin="8,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,10,0,0">
+            <TextBlock Text="KészletLista:" Margin="0,0,0,6"/>
+            <ListBox x:Name="keszletLista" Height="120"/>
+        </StackPanel>
+    </Grid>
+</Window>
